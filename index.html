@@ -7,6 +7,8 @@
     <meta name="description" content="CodeStitcher - Experience liftoff with the next-gen software platform. High-performance developer tools, precision calculators, and fluid native engineering.">
     <meta name="theme-color" content="#FFFFFF">
     <link rel="icon" type="image/png" href="codestitcher.png">
+    <link rel="apple-touch-icon" href="appicon.png">
+    <link rel="manifest" href="manifest.json">
         <link rel="stylesheet" href="_astro/BaseLayout.CIyAz6Yx.css">
     <link rel="stylesheet" href="_astro/CustomCursor.CwZSZOZb.css">
     <link rel="stylesheet" href="_astro/AnnouncementPill.ubgfVsjK.css">
@@ -187,15 +189,6 @@
                                     <span class="agy-mega-sub">120 FPS native Compose</span>
                                 </div>
                             </a>
-                            <a href="products/app/index.html" class="agy-mega-item">
-                                <div class="agy-mega-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M12 18h.01"></path></svg>
-                                </div>
-                                <div class="agy-mega-info">
-                                    <span class="agy-mega-name">CodeStitcher App</span>
-                                    <span class="agy-mega-sub">Native Android runtime</span>
-                                </div>
-                            </a>
                             <a href="focusguard/index.html" class="agy-mega-item">
                                 <div class="agy-mega-icon">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -234,6 +227,9 @@
         </ul>
 
         <div class="agy-nav-right">
+            <button type="button" id="cs-nav-install-btn" class="agy-github-btn" style="display:none; background:#000000; color:#FFFFFF; border-color:#000000; cursor:pointer; margin-right:6px;">
+                <span>Install App</span>
+            </button>
             <a href="https://github.com/MustafijRatul" target="_blank" rel="noopener noreferrer" class="agy-github-btn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                 <span>GitHub &#8599;</span>
@@ -251,7 +247,6 @@
             <li><a href="products/index.html"><span>Products</span> <span class="mobile-nav-badge">NEW</span></a></li>
             <li><a href="https://strangerlink-bd.github.io/" target="_blank" rel="noopener noreferrer"><span>StrangerLink (Web &amp; PWA)</span> <span class="mobile-nav-badge">NEW</span></a></li>
             <li><a href="products/Calculate/index.html"><span>Calculate App (Android)</span></a></li>
-            <li><a href="products/app/index.html"><span>CodeStitcher App (Android)</span> <span class="mobile-nav-badge">NEW</span></a></li>
             <li><a href="focusguard/index.html"><span>FocusGuard Pro</span></a></li>
             <li><a href="learn-lambdascript.html"><span>LambdaScript</span></a></li>
             <li class="mobile-nav-divider"></li>
@@ -449,42 +444,6 @@
                 </div>
             </div>
 
-            <!-- CodeStitcher for Android (Featured Mobile Client Card) -->
-            <div class="agy-card agy-card-featured">
-                <div>
-                    <span class="agy-badge-tag"><i class="fa-brands fa-android" style="color:#3DDC84;"></i> OFFICIAL CLIENT &bull; v1.0.0</span>
-                    <h3 class="agy-card-heading">CodeStitcher for Android</h3>
-                    <p class="agy-card-desc">The official native Android client for CodeStitcher. Launch and run all CodeStitcher web utilities—Calculate, FocusGuard &amp; LambdaScript—in a dedicated, distraction-free environment with fullscreen mode, desktop view toggle, and offline arcade runner.</p>
-                    <div class="agy-specs-row">
-                        <div class="agy-spec-item">
-                            <span class="agy-spec-val">100%</span>
-                            <span class="agy-spec-lbl">Web Suite Access</span>
-                        </div>
-                        <div class="agy-spec-item">
-                            <span class="agy-spec-val">Native</span>
-                            <span class="agy-spec-lbl">Android Client</span>
-                        </div>
-                        <div class="agy-spec-item">
-                            <span class="agy-spec-val">Offline</span>
-                            <span class="agy-spec-lbl">Dino Runner Built-in</span>
-                        </div>
-                    </div>
-                    <div class="agy-card-actions">
-                        <a href="products/app/index.html" class="btn-black-pill">Explore Android App &#8599;</a>
-                        <a href="https://github.com/MustafijRatul/Codestitcher-App/releases/download/v1.0.0/CodeStitcher-v1.0.0.apk" class="btn-outline-pill"><i class="fa-solid fa-download"></i> Download APK</a>
-                        <a href="https://github.com/MustafijRatul/Codestitcher-App" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">GitHub &#8599;</a>
-                    </div>
-                </div>
-                <div class="calc-card-device-wrap" style="display:flex; justify-content:center; align-items:center;">
-                    <div class="device-bezel">
-                        <div class="device-punchhole"></div>
-                        <div class="device-screen">
-                            <img src="codestitcher-app_screenshot.png" alt="CodeStitcher Android App Screenshot">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- FocusGuard Pro (Featured Desktop Card) -->
             <div class="agy-card agy-card-featured">
                 <div>
@@ -575,7 +534,7 @@
     <script src="antigravity-typed.bundle.js"></script>
     <script src="script.js"></script>
 
-    <!-- Smart Floating Glassmorphic Android App Toast Card -->
+    <!-- Smart Floating Glassmorphic PWA Install Toast Card -->
     <div id="cs-app-toast" class="cs-app-toast" role="alert" aria-live="polite">
         <button id="cs-app-toast-close" class="cs-app-toast-close" aria-label="Close notification">&times;</button>
         <div class="cs-app-toast-header">
@@ -590,37 +549,83 @@
             </div>
             <div class="cs-app-toast-title-wrap">
                 <div class="cs-app-toast-tag">
-                    <i class="fa-brands fa-android" style="color:#3DDC84;"></i> NEW APP &bull; v1.0.0
+                    WEB APP &bull; INSTALLABLE
                 </div>
-                <h4 class="cs-app-toast-title">Try CodeStitcher on Android</h4>
+                <h4 class="cs-app-toast-title">Install CodeStitcher App</h4>
             </div>
         </div>
-        <p class="cs-app-toast-desc">
-            Access the complete CodeStitcher web suite—Calculate, FocusGuard &amp; LambdaScript—in a fast, dedicated fullscreen Android app.
+        <p class="cs-app-toast-desc" id="cs-toast-desc">
+            Add CodeStitcher directly to your home screen for instant launch, fullscreen mode &amp; offline access—no APK needed.
         </p>
         <div class="cs-app-toast-actions">
-            <a href="https://github.com/MustafijRatul/Codestitcher-App/releases/download/v1.0.0/CodeStitcher-v1.0.0.apk" class="cs-app-toast-btn-primary" style="background:#000000 !important; color:#FFFFFF !important; text-decoration:none;">
+            <button type="button" id="cs-toast-install-btn" class="cs-app-toast-btn-primary" style="background:#000000 !important; color:#FFFFFF !important; border:none; cursor:pointer;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:#FFFFFF !important; color:#FFFFFF !important; margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span style="color:#FFFFFF !important; font-weight:600;">Download APK</span>
-            </a>
-            <a href="products/app/index.html" class="cs-app-toast-btn-secondary">
-                Learn More &rarr;
+                <span style="color:#FFFFFF !important; font-weight:600;">Install App</span>
+            </button>
+            <a href="#showcase" class="cs-app-toast-btn-secondary">
+                Explore Suite &rarr;
             </a>
         </div>
     </div>
 
     <script>
     (function() {
-        // Smart Floating Toast Trigger (appears smoothly after 800ms)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
+        }
+
+        var deferredPrompt = null;
+        var navInstallBtn = document.getElementById('cs-nav-install-btn');
+        var toastInstallBtn = document.getElementById('cs-toast-install-btn');
+        var toastDesc = document.getElementById('cs-toast-desc');
         var toast = document.getElementById('cs-app-toast');
         var closeBtn = document.getElementById('cs-app-toast-close');
-        if (!toast) return;
 
-        setTimeout(function() {
-            toast.classList.add('active');
-        }, 800);
+        function triggerInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function() {
+                    deferredPrompt = null;
+                    if (navInstallBtn) navInstallBtn.style.display = 'none';
+                    if (toast) {
+                        toast.classList.remove('active');
+                        toast.classList.add('dismissed');
+                    }
+                }).catch(function() {});
+            } else if (toastDesc) {
+                var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+                toastDesc.textContent = isIos
+                    ? 'On iOS Safari: tap the Share button at the bottom, then choose "Add to Home Screen".'
+                    : 'Open your browser menu (⋮) and tap "Install app" or "Add to Home screen".';
+            }
+        }
 
-        if (closeBtn) {
+        window.addEventListener('beforeinstallprompt', function(e) {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (navInstallBtn) navInstallBtn.style.display = 'inline-flex';
+        });
+
+        window.addEventListener('appinstalled', function() {
+            deferredPrompt = null;
+            if (navInstallBtn) navInstallBtn.style.display = 'none';
+            if (toast) {
+                toast.classList.remove('active');
+                toast.classList.add('dismissed');
+            }
+        });
+
+        if (navInstallBtn) navInstallBtn.addEventListener('click', triggerInstall);
+        if (toastInstallBtn) toastInstallBtn.addEventListener('click', triggerInstall);
+
+        var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (toast && !isStandalone) {
+            setTimeout(function() {
+                toast.classList.add('active');
+            }, 800);
+        }
+
+        if (closeBtn && toast) {
             closeBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 toast.classList.remove('active');
