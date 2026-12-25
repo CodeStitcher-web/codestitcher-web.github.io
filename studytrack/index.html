@@ -807,17 +807,24 @@
       // PWA Install
       let deferredPrompt = null;
       const installBtn = document.getElementById('install-btn');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (!isStandalone) {
+        installBtn.classList.remove('hidden');
+      }
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
         installBtn.classList.remove('hidden');
       });
       installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.classList.add('hidden');
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === 'accepted') installBtn.classList.add('hidden');
+        } else {
+          alert('To install StudyTrack as a separate app:\n\n• Android Chrome: Tap Menu (⋮) → Add to Home screen / Install app\n• Windows Edge/Chrome: Click Menu (⋯ / ⋮) → Apps → Install this site as an app');
+        }
       });
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 

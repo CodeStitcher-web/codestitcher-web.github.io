@@ -1,9 +1,10 @@
 {
+  "id": "/studytrack/",
   "name": "StudyTrack — Focus & Study Hours",
   "short_name": "StudyTrack",
   "description": "Track your daily study hours, subjects, streaks, and Pomodoro focus sessions offline.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/studytrack/index.html",
+  "scope": "/studytrack/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0B0D12",
