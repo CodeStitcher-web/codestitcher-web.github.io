@@ -1,4 +1,4 @@
-const CS_CACHE = 'codestitcher-pwa-v2';
+const CS_CACHE = 'codestitcher-pwa-v3';
 const CS_ASSETS = [
   './',
   './index.html',
