@@ -1,4 +1,4 @@
-const ST_CACHE = 'studytrack-pwa-v4';
+const ST_CACHE = 'studytrack-pwa-v5';
 const ST_ASSETS = [
   './',
   './index.html',
@@ -26,12 +26,14 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      return cached || fetch(e.request).then((res) => {
-        const clone = res.clone();
-        caches.open(ST_CACHE).then((cache) => cache.put(e.request, clone));
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(ST_CACHE).then((cache) => cache.put(e.request, clone));
+        }
         return res;
-      }).catch(() => caches.match('./index.html'));
-    })
+      })
+      .catch(() => caches.match(e.request).then((c) => c || caches.match('./index.html')))
   );
 });
