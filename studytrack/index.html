@@ -21,10 +21,6 @@
     } catch (e) {}
   </script>
   <style>
-    /* ============================================================
-       STUDYTRACK — 1:1 STRANGERLINK / CODESTITCHER DESIGN SYSTEM
-       Minimalist Light (#FFFFFF) & True AMOLED Dark (#000000)
-       ============================================================ */
     :root {
       --bg: #ffffff;
       --surface: #fafafa;
@@ -39,7 +35,13 @@
       --on-primary: #ffffff;
       --header-bg: rgba(255, 255, 255, 0.9);
       --green: #16a34a;
+      --amber: #d97706;
       --red: #dc2626;
+      --heat-0: #f3f4f6;
+      --heat-1: #d1d5db;
+      --heat-2: #9ca3af;
+      --heat-3: #4b5563;
+      --heat-4: #000000;
       --radius-lg: 24px;
       --radius-md: 14px;
       --radius-pill: 9999px;
@@ -61,7 +63,13 @@
       --on-primary: #000000;
       --header-bg: rgba(0, 0, 0, 0.88);
       --green: #22c55e;
+      --amber: #f59e0b;
       --red: #ef4444;
+      --heat-0: #161616;
+      --heat-1: #3f3f46;
+      --heat-2: #71717a;
+      --heat-3: #a1a1aa;
+      --heat-4: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -94,15 +102,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .cs-brand {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      height: 36px;
-    }
-
+    .cs-brand { display: inline-flex; align-items: center; text-decoration: none; height: 36px; }
     .sl-anim-logo { height: 34px; width: auto; display: block; }
-
     .cs-header-right { display: flex; align-items: center; gap: 8px; }
 
     .online-pill {
@@ -162,7 +163,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 28px 20px 48px;
+      padding: 24px 20px 48px;
     }
 
     .lobby-section {
@@ -184,7 +185,7 @@
       background: var(--surface);
       font-size: 12.5px;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-pill strong { color: var(--text); }
@@ -200,21 +201,40 @@
     }
 
     .hero-title {
-      font-size: clamp(28px, 6vw, 42px);
+      font-size: clamp(26px, 6vw, 40px);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.1;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-sub {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.5;
       max-width: 440px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
+
+    /* Exam Countdown Banner */
+    .exam-banner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .exam-banner-sub { color: var(--text-muted); font-weight: 500; }
 
     /* Nav Segmented Control */
     .top-nav-seg {
@@ -226,7 +246,7 @@
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .nav-seg-btn {
@@ -242,10 +262,7 @@
       transition: all 0.15s ease;
     }
 
-    .nav-seg-btn.active {
-      background: var(--black);
-      color: var(--on-primary);
-    }
+    .nav-seg-btn.active { background: var(--black); color: var(--on-primary); }
 
     /* ==================== CARD ==================== */
     .lobby-card {
@@ -258,7 +275,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     [data-theme="dark"] .lobby-card {
@@ -266,7 +283,7 @@
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
     }
 
-    .tab-panel { display: none; width: 100%; flex-direction: column; gap: 14px; }
+    .tab-panel { display: none; width: 100%; flex-direction: column; gap: 15px; }
     .tab-panel.active { display: flex; }
 
     .field-label {
@@ -304,23 +321,10 @@
       transition: all 0.15s ease;
     }
 
-    .seg-btn.active {
-      background: var(--bg);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
+    .seg-btn.active { background: var(--bg); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    [data-theme="dark"] .seg-btn.active { background: var(--black); color: var(--on-primary); }
 
-    [data-theme="dark"] .seg-btn.active {
-      background: var(--black);
-      color: var(--on-primary);
-    }
-
-    /* Subject Pills */
-    .subject-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .subject-pills { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .subj-pill {
       display: inline-flex;
@@ -335,28 +339,38 @@
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .subj-pill:hover { border-color: var(--border-strong); }
-    .subj-pill.active {
-      background: var(--black);
-      color: var(--on-primary);
-      border-color: var(--black);
-    }
-
+    .subj-pill.active { background: var(--black); color: var(--on-primary); border-color: var(--black); }
     .subj-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
     /* Timer Block */
     .timer-box {
+      position: relative;
       padding: 20px 14px;
       border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--border);
       text-align: center;
     }
-
     [data-theme="dark"] .timer-box { background: var(--surface-muted); }
+
+    .desk-expand-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .desk-expand-btn:hover { color: var(--text); border-color: var(--border-strong); }
 
     .timer-state-pill {
       display: inline-flex;
@@ -372,14 +386,8 @@
       margin-bottom: 10px;
     }
 
-    .timer-running .online-dot {
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
-    }
+    .timer-running .online-dot { animation: pulse 1.4s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
 
     .timer-clock {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -391,36 +399,34 @@
       line-height: 1.08;
     }
 
-    .goal-bar-wrap {
-      margin-top: 14px;
+    .focus-badges-row {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
 
-    .goal-bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text-muted);
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .mini-chip.on { border-color: var(--black); color: var(--ink); }
 
-    .goal-bar-bg {
-      height: 6px;
-      border-radius: var(--radius-pill);
-      background: var(--border);
-      overflow: hidden;
-    }
+    .goal-bar-wrap { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .goal-bar-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .goal-bar-bg { height: 6px; border-radius: var(--radius-pill); background: var(--border); overflow: hidden; }
+    .goal-bar-fill { height: 100%; background: var(--black); border-radius: var(--radius-pill); transition: width 0.3s ease; }
 
-    .goal-bar-fill {
-      height: 100%;
-      background: var(--black);
-      border-radius: var(--radius-pill);
-      transition: width 0.3s ease;
-    }
-
-    /* Inputs & Buttons */
     .text-input {
       width: 100%;
       padding: 11px 14px;
@@ -431,13 +437,10 @@
       font-family: var(--font);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.15s ease;
     }
-
     .text-input:focus { border-color: var(--black); }
 
     .btn-row { display: flex; gap: 8px; }
-
     .btn-primary {
       flex: 1;
       padding: 13px 20px;
@@ -453,73 +456,52 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: opacity 0.15s ease, transform 0.1s ease;
     }
-
     .btn-primary:active { transform: scale(0.985); }
 
     .btn-secondary {
-      padding: 13px 18px;
+      padding: 13px 16px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--text);
       font-family: var(--font);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
-
     .btn-secondary:hover { background: var(--surface-muted); }
 
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .stat-tile {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
+    /* Stats & Heatmap */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-tile { padding: 13px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface); }
     .stat-lbl { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-    .stat-val { font-size: 21px; font-weight: 800; color: var(--ink); margin-top: 3px; letter-spacing: -0.02em; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 3px; letter-spacing: -0.02em; }
 
-    .chart-bars {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      align-items: end;
-      height: 136px;
-      padding-top: 14px;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
+    .chart-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 130px; padding-top: 12px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
     .bar-val { font-size: 10px; color: var(--text-muted); font-weight: 600; }
-    .bar-track {
-      width: 100%;
-      max-width: 26px;
-      height: 86px;
-      background: var(--surface-muted);
-      border-radius: 7px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
+    .bar-track { width: 100%; max-width: 24px; height: 82px; background: var(--surface-muted); border-radius: 7px; display: flex; align-items: flex-end; overflow: hidden; }
     .bar-fill { width: 100%; background: var(--black); border-radius: 7px; min-height: 3px; transition: height 0.35s ease; }
     .bar-day { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: var(--heat-0);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .heat-1 { background: var(--heat-1); }
+    .heat-2 { background: var(--heat-2); }
+    .heat-3 { background: var(--heat-3); }
+    .heat-4 { background: var(--heat-4); }
 
     .subj-row { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
     .subj-row-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
@@ -527,42 +509,55 @@
     .subj-bar-fill { height: 100%; border-radius: var(--radius-pill); }
 
     /* History */
-    .session-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .session-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .session-item:last-child { border-bottom: none; padding-bottom: 0; }
     .session-title { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
     .session-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .session-note { font-size: 12px; color: var(--text); opacity: 0.8; margin-top: 3px; }
+    .session-note { font-size: 12px; color: var(--text); opacity: 0.85; margin-top: 3px; }
     .session-dur { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-subtle);
-      cursor: pointer;
-      padding: 4px 6px;
-      font-size: 14px;
-    }
+    .del-btn { background: transparent; border: none; color: var(--text-subtle); cursor: pointer; padding: 4px 6px; font-size: 14px; }
     .del-btn:hover { color: var(--red); }
 
     .form-row { display: flex; gap: 8px; }
 
+    /* Fullscreen AMOLED Desk Clock Overlay */
+    .desk-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000000;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .desk-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(56px, 16vw, 128px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin: 18px 0 28px;
+    }
+
+    @media print {
+      .cs-header, .hero-pill, .hero-sub, .top-nav-seg, .btn-row, .del-btn, #tab-timer, #tab-history, #tab-settings { display: none !important; }
+      #tab-stats { display: flex !important; border: none !important; box-shadow: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+
     @media (max-width: 520px) {
       .cs-header { padding: 10px 14px; }
       .sl-anim-logo { height: 28px; }
-      .cs-main { padding: 18px 14px 36px; }
+      .cs-main { padding: 16px 14px 36px; }
       .lobby-card { padding: 18px 16px; }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Minimalist StrangerLink-style Header -->
   <header class="cs-header">
     <a href="#" class="cs-brand" aria-label="StudyTrack Home">
       <svg class="sl-anim-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" style="background:transparent;" aria-hidden="true">
@@ -623,8 +618,14 @@
 
       <h1 class="hero-title">Track your study hours.</h1>
       <p class="hero-sub">
-        Zero distraction focus timer, Pomodoro sessions, and daily analytics. Saved offline on your device.
+        Enterprise focus timer, exam target planner, 70-day consistency heatmap, and offline analytics.
       </p>
+
+      <!-- Exam Countdown Banner -->
+      <div class="exam-banner" id="exam-banner" title="Click to configure Exam Countdown in Settings">
+        <span id="exam-banner-title">Set Exam Countdown</span>
+        <span class="exam-banner-sub" id="exam-banner-sub">Tap to plan daily target →</span>
+      </div>
 
       <div class="top-nav-seg" role="tablist">
         <button type="button" class="nav-seg-btn active" data-tab="timer">Timer</button>
@@ -650,11 +651,20 @@
         </div>
 
         <div class="timer-box" id="timer-card">
+          <button type="button" class="desk-expand-btn" id="desk-mode-btn" title="Full-Screen Desk Clock + Wake Lock">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+
           <div class="timer-state-pill">
             <span class="online-dot"></span>
             <span id="timer-status-text">Ready to focus</span>
           </div>
           <div class="timer-clock" id="timer-clock">00:00:00</div>
+
+          <div class="focus-badges-row">
+            <button type="button" class="mini-chip on" id="strict-focus-chip" title="Tracks tab/app switches during study">Strict Focus: ON</button>
+            <span class="mini-chip hidden" id="distraction-chip">0 distractions</span>
+          </div>
 
           <div class="goal-bar-wrap">
             <div class="goal-bar-meta">
@@ -685,7 +695,7 @@
           <div class="stat-tile"><div class="stat-lbl">Today</div><div class="stat-val" id="stat-today">0h 00m</div></div>
           <div class="stat-tile"><div class="stat-lbl">Last 7 Days</div><div class="stat-val" id="stat-week">0h 00m</div></div>
           <div class="stat-tile"><div class="stat-lbl">All Time</div><div class="stat-val" id="stat-total">0h 00m</div></div>
-          <div class="stat-tile"><div class="stat-lbl">Sessions</div><div class="stat-val" id="stat-count">0</div></div>
+          <div class="stat-tile"><div class="stat-lbl">Avg Focus Score</div><div class="stat-val" id="stat-focus">100%</div></div>
         </div>
 
         <div>
@@ -694,8 +704,18 @@
         </div>
 
         <div>
+          <label class="field-label">70-Day Consistency Heatmap <span class="field-optional" id="heatmap-hover-lbl">Tap a square</span></label>
+          <div class="heatmap-grid" id="consistency-heatmap"></div>
+        </div>
+
+        <div>
           <label class="field-label">Subject Breakdown</label>
           <div id="subject-breakdown"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="export-csv-btn" style="flex:1;">Export CSV</button>
+          <button type="button" class="btn-primary" id="print-pdf-btn" style="flex:1;">Print / PDF Report</button>
         </div>
       </div>
 
@@ -722,6 +742,16 @@
       <!-- TAB 4: SETTINGS -->
       <div class="lobby-card tab-panel" id="tab-settings">
         <div>
+          <label class="field-label">Exam Countdown &amp; Auto Target</label>
+          <input type="text" class="text-input" id="exam-name-input" placeholder="Exam name (e.g. Semester Finals)" maxlength="40" />
+          <div class="form-row" style="margin-top:8px;">
+            <input type="date" class="text-input" id="exam-date-input" />
+            <input type="number" class="text-input" id="exam-target-hrs" placeholder="Target hrs" min="1" max="2000" style="max-width:120px;" />
+          </div>
+          <button type="button" class="btn-secondary" id="save-exam-btn" style="width:100%;margin-top:8px;">Save Exam Plan</button>
+        </div>
+
+        <div>
           <label class="field-label">Daily Study Goal <span id="goal-range-val">6.0h</span></label>
           <input type="range" id="goal-range" min="1" max="14" step="0.5" style="width:100%;accent-color:var(--black);" />
         </div>
@@ -733,6 +763,14 @@
             <button type="button" class="btn-primary" id="add-subject-btn" style="flex:0 0 auto;padding:11px 18px;">Add</button>
           </div>
           <div class="subject-pills" id="settings-subjects" style="margin-top:10px;"></div>
+        </div>
+
+        <div>
+          <label class="field-label">Cross-Device Sync (Zero Login)</label>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="copy-sync-btn" style="flex:1;">Copy Sync Code</button>
+            <button type="button" class="btn-secondary" id="paste-sync-btn" style="flex:1;">Merge Sync Code</button>
+          </div>
         </div>
 
         <div>
@@ -750,6 +788,16 @@
     </section>
   </main>
 
+  <!-- Full-Screen AMOLED Desk Clock Overlay -->
+  <div class="desk-overlay hidden" id="desk-overlay">
+    <div style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#a1a1aa;font-weight:700;" id="desk-subject-lbl">STUDYING</div>
+    <div class="desk-clock" id="desk-clock">00:00:00</div>
+    <div class="btn-row" style="max-width:340px;width:100%;">
+      <button type="button" class="btn-primary" id="desk-start-pause" style="background:#fff;color:#000;">Pause</button>
+      <button type="button" class="btn-secondary" id="desk-exit-btn" style="background:#161616;color:#fff;border-color:rgba(255,255,255,0.2);">Exit Desk</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_DATA = 'studytrack_data_v1';
@@ -759,6 +807,8 @@
 
       const defaultData = {
         goalHours: 6,
+        strictFocus: true,
+        exam: { name: '', date: '', targetHours: 100 },
         subjects: [
           { id: 'gen', name: 'General', color: '#16a34a' },
           { id: 'eng', name: 'Engineering', color: '#2563eb' },
@@ -776,6 +826,8 @@
           const p = JSON.parse(raw);
           return {
             goalHours: p.goalHours || 6,
+            strictFocus: p.strictFocus !== false,
+            exam: p.exam || { name: '', date: '', targetHours: 100 },
             subjects: Array.isArray(p.subjects) && p.subjects.length ? p.subjects : defaultData.subjects,
             selectedSubject: p.selectedSubject || 'gen',
             sessions: Array.isArray(p.sessions) ? p.sessions : []
@@ -786,7 +838,7 @@
       let data = loadData();
       const saveData = () => localStorage.setItem(STORAGE_DATA, JSON.stringify(data));
 
-      // Theme Toggle (Light / AMOLED Dark)
+      // Theme Toggle
       const moonIcon = document.getElementById('theme-icon-moon');
       const sunIcon = document.getElementById('theme-icon-sun');
       function applyTheme(t) {
@@ -800,21 +852,16 @@
       }
       applyTheme(localStorage.getItem(STORAGE_THEME) || 'light');
       document.getElementById('theme-toggle').addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        applyTheme(isDark ? 'light' : 'dark');
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
 
       // PWA Install
       let deferredPrompt = null;
       const installBtn = document.getElementById('install-btn');
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (!isStandalone) {
-        installBtn.classList.remove('hidden');
-      }
+      if (!isStandalone) installBtn.classList.remove('hidden');
       window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.remove('hidden');
+        e.preventDefault(); deferredPrompt = e; installBtn.classList.remove('hidden');
       });
       installBtn.addEventListener('click', async () => {
         if (deferredPrompt) {
@@ -823,12 +870,26 @@
           deferredPrompt = null;
           if (outcome === 'accepted') installBtn.classList.add('hidden');
         } else {
-          alert('To install StudyTrack as a separate app:\n\n• Android Chrome: Tap Menu (⋮) → Add to Home screen / Install app\n• Windows Edge/Chrome: Click Menu (⋯ / ⋮) → Apps → Install this site as an app');
+          alert('To install StudyTrack:\n\n• Android Chrome: Menu (⋮) → Install app / Add to Home screen\n• Desktop Edge/Chrome: Menu (⋯ / ⋮) → Apps → Install this site as an app');
         }
       });
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-      // Ambient Rain Sound (Offline Web Audio)
+      // Wake Lock
+      let wakeLock = null;
+      async function syncWakeLock(shouldHold) {
+        try {
+          if (shouldHold && 'wakeLock' in navigator && !wakeLock) {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => { wakeLock = null; });
+          } else if (!shouldHold && wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+          }
+        } catch (e) {}
+      }
+
+      // Ambient Sound
       let audioCtx = null, noiseNode = null, isAmbientOn = false;
       const ambientBtn = document.getElementById('ambient-toggle');
       function playChime() {
@@ -864,10 +925,10 @@
         }
       });
 
-      // Timer State
+      // Timer State & Strict Focus
       let timerState = (() => {
         try { const r = localStorage.getItem(STORAGE_TIMER); if (r) return JSON.parse(r); } catch (e) {}
-        return { mode: 'stopwatch', running: false, startedAt: null, accumulatedMs: 0 };
+        return { mode: 'stopwatch', running: false, startedAt: null, accumulatedMs: 0, distractions: 0 };
       })();
       const saveTimer = () => localStorage.setItem(STORAGE_TIMER, JSON.stringify(timerState));
       const getTargetMs = () => timerState.mode === 'pomo25' ? 1500000 : timerState.mode === 'pomo50' ? 3000000 : 0;
@@ -879,37 +940,64 @@
       const fmtHM = (sec) => `${Math.floor(sec / 3600)}h ${String(Math.floor((sec % 3600) / 60)).padStart(2,'0')}m`;
       const dayKey = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && timerState.running && data.strictFocus) {
+          timerState.distractions = (timerState.distractions || 0) + 1;
+          saveTimer();
+          renderTimerUI();
+        }
+      });
+
+      const strictChip = document.getElementById('strict-focus-chip');
+      const distChip = document.getElementById('distraction-chip');
+      strictChip.addEventListener('click', () => {
+        data.strictFocus = !data.strictFocus;
+        saveData();
+        renderTimerUI();
+      });
+
       function renderTimerUI() {
         const elapsed = getElapsedMs(), target = getTargetMs();
         const clockEl = document.getElementById('timer-clock');
+        const deskClockEl = document.getElementById('desk-clock');
         const cardEl = document.getElementById('timer-card');
         const statusEl = document.getElementById('timer-status-text');
         const startBtn = document.getElementById('start-pause-btn');
+        const deskBtn = document.getElementById('desk-start-pause');
         const saveBtn = document.getElementById('save-session-btn');
         const resetBtn = document.getElementById('reset-btn');
 
         document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === timerState.mode));
+        strictChip.classList.toggle('on', data.strictFocus);
+        strictChip.textContent = data.strictFocus ? 'Strict Focus: ON' : 'Strict Focus: OFF';
 
+        const dCount = timerState.distractions || 0;
+        distChip.classList.toggle('hidden', dCount === 0);
+        distChip.textContent = `${dCount} switch${dCount > 1 ? 'es' : ''}`;
+
+        let displayStr = fmtClock(elapsed);
         if (target > 0) {
           const rem = Math.max(0, target - elapsed);
-          clockEl.textContent = fmtClock(rem);
+          displayStr = fmtClock(rem);
           if (timerState.running && rem === 0) {
             timerState.running = false; timerState.accumulatedMs = target; timerState.startedAt = null;
             saveTimer(); playChime(); commitSession(Math.round(target / 1000)); return;
           }
-        } else {
-          clockEl.textContent = fmtClock(elapsed);
         }
+        clockEl.textContent = displayStr;
+        deskClockEl.textContent = displayStr;
 
         cardEl.classList.toggle('timer-running', timerState.running);
+        syncWakeLock(timerState.running || !document.getElementById('desk-overlay').classList.contains('hidden'));
+
         if (timerState.running) {
-          statusEl.textContent = 'Studying now'; startBtn.textContent = 'Pause';
+          statusEl.textContent = 'Studying now'; startBtn.textContent = 'Pause'; deskBtn.textContent = 'Pause';
           saveBtn.classList.remove('hidden'); resetBtn.classList.remove('hidden');
         } else if (elapsed > 0) {
-          statusEl.textContent = 'Paused'; startBtn.textContent = 'Resume';
+          statusEl.textContent = 'Paused'; startBtn.textContent = 'Resume'; deskBtn.textContent = 'Resume';
           saveBtn.classList.remove('hidden'); resetBtn.classList.remove('hidden');
         } else {
-          statusEl.textContent = 'Ready to focus'; startBtn.textContent = 'Start Studying';
+          statusEl.textContent = 'Ready to focus'; startBtn.textContent = 'Start Studying'; deskBtn.textContent = 'Start';
           saveBtn.classList.add('hidden'); resetBtn.classList.add('hidden');
         }
       }
@@ -917,33 +1005,50 @@
       function commitSession(overrideSec) {
         const sec = overrideSec || Math.floor(getElapsedMs() / 1000);
         if (sec < 5) return alert('Study for at least 5 seconds to save.');
+        const focusScore = data.strictFocus ? Math.max(0, 100 - (timerState.distractions || 0) * 5) : 100;
         data.sessions.unshift({
           id: 's_' + Date.now(), subjectId: data.selectedSubject, durationSec: sec,
-          endTime: Date.now(), note: document.getElementById('session-note-input').value.trim()
+          endTime: Date.now(), focusScore, note: document.getElementById('session-note-input').value.trim()
         });
         saveData();
         document.getElementById('session-note-input').value = '';
-        timerState = { mode: timerState.mode, running: false, startedAt: null, accumulatedMs: 0 };
+        timerState = { mode: timerState.mode, running: false, startedAt: null, accumulatedMs: 0, distractions: 0 };
         saveTimer(); renderAll();
+      }
+
+      function toggleStartPause() {
+        if (timerState.running) { timerState.accumulatedMs = getElapsedMs(); timerState.running = false; timerState.startedAt = null; }
+        else { timerState.startedAt = Date.now(); timerState.running = true; }
+        saveTimer(); renderTimerUI();
       }
 
       document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
         if (getElapsedMs() > 0 && !confirm('Switch mode and reset current timer?')) return;
-        timerState = { mode: b.dataset.mode, running: false, startedAt: null, accumulatedMs: 0 };
+        timerState = { mode: b.dataset.mode, running: false, startedAt: null, accumulatedMs: 0, distractions: 0 };
         saveTimer(); renderTimerUI();
       }));
 
-      document.getElementById('start-pause-btn').addEventListener('click', () => {
-        if (timerState.running) { timerState.accumulatedMs = getElapsedMs(); timerState.running = false; timerState.startedAt = null; }
-        else { timerState.startedAt = Date.now(); timerState.running = true; }
-        saveTimer(); renderTimerUI();
-      });
+      document.getElementById('start-pause-btn').addEventListener('click', toggleStartPause);
+      document.getElementById('desk-start-pause').addEventListener('click', toggleStartPause);
       document.getElementById('save-session-btn').addEventListener('click', () => commitSession());
       document.getElementById('reset-btn').addEventListener('click', () => {
         if (!confirm('Discard current timer?')) return;
-        timerState = { mode: timerState.mode, running: false, startedAt: null, accumulatedMs: 0 };
+        timerState = { mode: timerState.mode, running: false, startedAt: null, accumulatedMs: 0, distractions: 0 };
         saveTimer(); renderTimerUI();
       });
+
+      // Desk Mode Overlay
+      document.getElementById('desk-mode-btn').addEventListener('click', () => {
+        const subj = data.subjects.find(x => x.id === data.selectedSubject);
+        document.getElementById('desk-subject-lbl').textContent = (subj ? subj.name : 'STUDYING').toUpperCase();
+        document.getElementById('desk-overlay').classList.remove('hidden');
+        renderTimerUI();
+      });
+      document.getElementById('desk-exit-btn').addEventListener('click', () => {
+        document.getElementById('desk-overlay').classList.add('hidden');
+        renderTimerUI();
+      });
+
       setInterval(() => { if (timerState.running) renderTimerUI(); }, 500);
 
       function renderSubjects() {
@@ -977,9 +1082,28 @@
         return streak;
       }
 
+      function renderExamBanner(totalSec) {
+        const titleEl = document.getElementById('exam-banner-title');
+        const subEl = document.getElementById('exam-banner-sub');
+        if (data.exam && data.exam.date) {
+          const daysLeft = Math.ceil((new Date(data.exam.date + 'T23:59:59').getTime() - Date.now()) / 86400000);
+          const remHrs = Math.max(0, (data.exam.targetHours || 100) - (totalSec / 3600));
+          const perDay = daysLeft > 0 ? (remHrs / daysLeft).toFixed(1) : remHrs.toFixed(1);
+          titleEl.textContent = `📅 ${data.exam.name || 'Exam'}: ${daysLeft > 0 ? daysLeft + 'd left' : 'Today!'}`;
+          subEl.textContent = daysLeft > 0 ? `Need ${perDay}h/day` : 'Good luck!';
+        } else {
+          titleEl.textContent = 'Set Exam Countdown';
+          subEl.textContent = 'Tap to plan daily target →';
+        }
+      }
+
+      document.getElementById('exam-banner').addEventListener('click', () => {
+        document.querySelector('[data-tab="settings"]').click();
+      });
+
       function renderStats() {
         const todayK = dayKey(Date.now());
-        let todaySec = 0, weekSec = 0, totalSec = 0;
+        let todaySec = 0, weekSec = 0, totalSec = 0, focusSum = 0, focusCnt = 0;
         const weekStart = new Date(Date.now() - 6 * 86400000).setHours(0, 0, 0, 0);
         const dayMap = {}, subjMap = {};
         data.sessions.forEach(s => {
@@ -988,7 +1112,10 @@
           if (k === todayK) todaySec += s.durationSec;
           if (s.endTime >= weekStart) weekSec += s.durationSec;
           subjMap[s.subjectId] = (subjMap[s.subjectId] || 0) + s.durationSec;
+          if (typeof s.focusScore === 'number') { focusSum += s.focusScore; focusCnt++; }
         });
+
+        renderExamBanner(totalSec);
 
         const goalSec = data.goalHours * 3600;
         const pct = Math.min(100, Math.round((todaySec / goalSec) * 100));
@@ -1000,8 +1127,9 @@
         document.getElementById('stat-today').textContent = fmtHM(todaySec);
         document.getElementById('stat-week').textContent = fmtHM(weekSec);
         document.getElementById('stat-total').textContent = fmtHM(totalSec);
-        document.getElementById('stat-count').textContent = data.sessions.length;
+        document.getElementById('stat-focus').textContent = focusCnt ? Math.round(focusSum / focusCnt) + '%' : '100%';
 
+        // 7-day bar chart
         const chart = document.getElementById('weekly-chart'); chart.innerHTML = '';
         let maxSec = Math.max(3600, goalSec);
         const days = [];
@@ -1015,6 +1143,25 @@
           col.innerHTML = `<div class="bar-val">${item.sec > 0 ? (item.sec/3600).toFixed(1)+'h' : ''}</div><div class="bar-track"><div class="bar-fill" style="height:${Math.round((item.sec/maxSec)*100)}%"></div></div><div class="bar-day">${item.label}</div>`;
           chart.appendChild(col);
         });
+
+        // 70-day Consistency Heatmap
+        const hm = document.getElementById('consistency-heatmap'); hm.innerHTML = '';
+        const hmLbl = document.getElementById('heatmap-hover-lbl');
+        for (let i = 69; i >= 0; i--) {
+          const dt = new Date(Date.now() - i * 86400000);
+          const k = dayKey(dt.getTime()), sec = dayMap[k] || 0, hrs = sec / 3600;
+          let cls = 'heat-cell';
+          if (hrs >= 5) cls += ' heat-4';
+          else if (hrs >= 3) cls += ' heat-3';
+          else if (hrs >= 1.5) cls += ' heat-2';
+          else if (sec > 0) cls += ' heat-1';
+          const cell = document.createElement('div');
+          cell.className = cls;
+          const label = `${dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${fmtHM(sec)}`;
+          cell.title = label;
+          cell.addEventListener('click', () => { hmLbl.textContent = label; });
+          hm.appendChild(cell);
+        }
 
         const sb = document.getElementById('subject-breakdown'); sb.innerHTML = '';
         if (!totalSec) sb.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">No sessions yet.</div>';
@@ -1033,11 +1180,12 @@
         data.sessions.slice(0, 50).forEach(s => {
           const subj = data.subjects.find(x => x.id === s.subjectId) || { name: 'General', color: '#16a34a' };
           const dt = new Date(s.endTime).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          const focusBadge = typeof s.focusScore === 'number' ? ` • ${s.focusScore}% focus` : '';
           const item = document.createElement('div'); item.className = 'session-item';
           item.innerHTML = `
             <div>
               <div class="session-title"><span class="subj-dot" style="background:${subj.color}"></span><span>${subj.name}</span></div>
-              <div class="session-meta">${dt}</div>
+              <div class="session-meta">${dt}${focusBadge}</div>
               ${s.note ? `<div class="session-note">${s.note.replace(/</g, '&lt;')}</div>` : ''}
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
@@ -1052,12 +1200,26 @@
         }));
       }
 
+      // Exam Settings
+      document.getElementById('exam-name-input').value = data.exam?.name || '';
+      document.getElementById('exam-date-input').value = data.exam?.date || '';
+      document.getElementById('exam-target-hrs').value = data.exam?.targetHours || 100;
+      document.getElementById('save-exam-btn').addEventListener('click', () => {
+        data.exam = {
+          name: document.getElementById('exam-name-input').value.trim(),
+          date: document.getElementById('exam-date-input').value,
+          targetHours: parseInt(document.getElementById('exam-target-hrs').value, 10) || 100
+        };
+        saveData(); renderStats(); alert('Exam plan saved!');
+      });
+
+      // Manual add
       document.getElementById('manual-add-btn').addEventListener('click', () => {
         const mins = parseInt(document.getElementById('manual-mins').value, 10);
         if (!mins || mins < 1) return alert('Enter valid minutes.');
         data.sessions.unshift({
           id: 's_' + Date.now(), subjectId: document.getElementById('manual-subject').value,
-          durationSec: mins * 60, endTime: Date.now(), note: document.getElementById('manual-note').value.trim()
+          durationSec: mins * 60, endTime: Date.now(), focusScore: 100, note: document.getElementById('manual-note').value.trim()
         });
         document.getElementById('manual-mins').value = ''; document.getElementById('manual-note').value = '';
         saveData(); renderAll();
@@ -1077,6 +1239,38 @@
         if (!name) return;
         data.subjects.push({ id: 'sub_' + Date.now(), name, color: COLORS[data.subjects.length % COLORS.length] });
         document.getElementById('new-subject-name').value = ''; saveData(); renderAll();
+      });
+
+      // CSV & PDF Report
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const rows = [['Date', 'Subject', 'Minutes', 'FocusScore', 'Note']];
+        data.sessions.forEach(s => {
+          const subj = data.subjects.find(x => x.id === s.subjectId)?.name || 'General';
+          rows.push([new Date(s.endTime).toISOString(), subj, (s.durationSec/60).toFixed(1), s.focusScore ?? 100, `"${(s.note||'').replace(/"/g,'""')}"`]);
+        });
+        const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `studytrack-report-${dayKey(Date.now())}.csv`; a.click();
+      });
+      document.getElementById('print-pdf-btn').addEventListener('click', () => window.print());
+
+      // Cross-Device Sync Code (Zero Login)
+      document.getElementById('copy-sync-btn').addEventListener('click', async () => {
+        const code = 'ST1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        try { await navigator.clipboard.writeText(code); alert('Sync Code copied! Paste it on your other device using "Merge Sync Code".'); }
+        catch { prompt('Copy your Sync Code:', code); }
+      });
+      document.getElementById('paste-sync-btn').addEventListener('click', () => {
+        const code = prompt('Paste Sync Code (ST1:...):');
+        if (!code || !code.startsWith('ST1:')) return alert('Invalid Sync Code.');
+        try {
+          const imp = JSON.parse(decodeURIComponent(escape(atob(code.slice(4).trim()))));
+          const existingIds = new Set(data.sessions.map(s => s.id));
+          let added = 0;
+          (imp.sessions || []).forEach(s => { if (!existingIds.has(s.id)) { data.sessions.push(s); added++; } });
+          data.sessions.sort((a, b) => b.endTime - a.endTime);
+          saveData(); renderAll();
+          alert(`Synced! Merged ${added} new study session(s).`);
+        } catch { alert('Could not decode Sync Code.'); }
       });
 
       document.getElementById('export-btn').addEventListener('click', () => {

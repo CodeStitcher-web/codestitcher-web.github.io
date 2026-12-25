@@ -1,4 +1,4 @@
-const ST_CACHE = 'studytrack-pwa-v3';
+const ST_CACHE = 'studytrack-pwa-v4';
 const ST_ASSETS = [
   './',
   './index.html',
