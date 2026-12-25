@@ -9,15 +9,21 @@
   "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "appicon.png",
+      "src": "codestitcher_pwa_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "codestitcher.png",
+      "src": "codestitcher_pwa_192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "codestitcher_pwa_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }

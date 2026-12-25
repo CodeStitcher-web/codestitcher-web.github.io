@@ -1,10 +1,11 @@
-const CS_CACHE = 'codestitcher-pwa-v1';
+const CS_CACHE = 'codestitcher-pwa-v2';
 const CS_ASSETS = [
   './',
   './index.html',
   './style.css',
-  './appicon.png',
-  './codestitcher.png',
+  './codestitcher_pwa_512.png',
+  './codestitcher_pwa_192.png',
+  './codestitcher_pwa_icon.svg',
   './manifest.json'
 ];
 
